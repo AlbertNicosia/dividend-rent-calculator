@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What If Dividends Paid Your Rent/Mortgage? | Albert Nicosia</title>
+  <style>
+    :root {
+      --bg-page: #F4F6F8;
+      --bg-card: #FFFFFF;
+      --charcoal: #1E2226;
+      --charcoal-soft: #2C3238;
+      --teal: #116B63;
+      --teal-hover: #0D544E;
+      --teal-light: #E6F2F1;
+      --text-main: #1E2226;
+      --text-muted: #5A6470;
+      --border: #DCE1E7;
+      --eu-badge-bg: #E3F2FD;
+      --eu-badge-text: #0D47A1;
+      --us-badge-bg: #FFF3E0;
+      --us-badge-text: #B25000;
+      --both-badge-bg: #E6F2F1;
+      --both-badge-text: #0D544E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      padding: 24px 28px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 20px rgba(30, 34, 38, 0.12);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #6EE7D8;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #CBD5E1;
+      max-width: 620px;
+    }
+
+    .currency-toggle {
+      display: flex;
+      background: var(--charcoal-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #3E464E;
+    }
+
+    .currency-btn {
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .currency-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 700px) {
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+
+    .rent-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .currency-prefix {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--charcoal);
+      background: #F9FAFB;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--teal);
+      background: #FFFFFF;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .slider-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tax-note-box {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--teal);
+    }
+
+    /* ETF Presets */
+    .etf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .etf-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .etf-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .etf-card.active {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      box-shadow: 0 0 0 1px var(--teal);
+    }
+
+    .etf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .etf-ticker {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+
+    .etf-yield {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    .etf-name {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      width: fit-content;
+    }
+
+    .badge-eu { background: var(--eu-badge-bg); color: var(--eu-badge-text); }
+    .badge-us { background: var(--us-badge-bg); color: var(--us-badge-text); }
+    .badge-both { background: var(--both-badge-bg); color: var(--both-badge-text); }
+
+    .custom-yield-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #F8FAFC;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .custom-yield-bar span { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .custom-yield-val { font-size: 15px; font-weight: 800; color: var(--teal); min-width: 48px; text-align: right; }
+
+    /* Hero Takeaway Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #163835 55%, var(--teal) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(17, 107, 99, 0.22);
+    }
+
+    .hero-subtitle { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #A7F3D0; margin-bottom: 8px; }
+    .hero-number { font-size: clamp(36px, 6vw, 54px); font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-bottom: 14px; }
+    .hero-metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 14px; color: #E2E8F0; margin-bottom: 14px; }
+    .hero-metric-pill { background: rgba(255, 255, 255, 0.1); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .tax-penalty-callout { display: inline-block; background: rgba(0, 0, 0, 0.32); color: #FDE68A; font-size: 13.5px; font-weight: 700; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(253, 230, 138, 0.3); }
+
+    /* Comparison Bars & CTA */
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .bar-item { display: flex; flex-direction: column; gap: 5px; }
+    .bar-header { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+    .bar-country { font-weight: 700; color: var(--charcoal); }
+    .bar-country.selected-highlight { color: var(--teal); }
+    .bar-tax-tag { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
+    .bar-amount { font-weight: 800; font-size: 15px; color: var(--charcoal); }
+    .bar-track { width: 100%; height: 14px; background: #E9EEF2; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #64748B; border-radius: 999px; transition: width 0.35s ease; }
+    .bar-fill.selected-bar { background: var(--teal); }
+    .bar-fill.best-bar { background: #10B981; }
+    .bar-fill.worst-bar { background: #DC2626; }
+
+    .cta-box {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cta-text h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .cta-text p { font-size: 13.5px; color: #CBD5E1; max-width: 520px; }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover { background: var(--teal-hover); transform: translateY(-1px); }
+    .disclaimer { margin-top: 18px; font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="brand-tag">Albert Nicosia • Interactive Investing Tool</div>
+        <h1>What If Dividends Paid Your Rent/Mortgage?</h1>
+        <p>Find out the exact portfolio size needed to cover your monthly housing payment—after local dividend &amp; wealth taxes.</p>
+      </div>
+      <div class="currency-toggle" role="group" aria-label="Currency selector">
+        <button class="currency-btn active" data-curr="EUR" data-symbol="€">€ EUR</button>
+        <button class="currency-btn" data-curr="USD" data-symbol="$">$ USD</button>
+        <button class="currency-btn" data-curr="GBP" data-symbol="£">£ GBP</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-title">
+        <span>1. Your Monthly Housing Target &amp; Tax Country</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="rentInput">Monthly Rent or Mortgage Payment (After Tax)</label>
+          <div class="rent-input-row">
+            <span class="currency-prefix" id="currencyPrefix">€</span>
+            <input type="number" id="rentInput" min="200" max="15000" step="50" value="1200" />
+          </div>
+          <input type="range" id="rentSlider" min="300" max="5000" step="50" value="1200" />
+          <div class="slider-hints">
+            <span id="minHint">€300/mo</span>
+            <span id="midHint">€2,500/mo</span>
+            <span id="maxHint">€5,000/mo</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="countrySelect">Country / Tax Regime</label>
+          <select id="countrySelect">
+            <optgroup label="0% Tax-Free / Special Allowances">
+              <option value="gross">🌐 Gross Baseline (0% Tax — Before Local Taxes)</option>
+              <option value="uk_isa">🇬🇧 United Kingdom — Stocks &amp; Shares ISA (0% Tax-Free)</option>
+              <option value="us_roth">🇺🇸 United States — Roth IRA / 0% Qualified Bracket</option>
+              <option value="cyprus">🇨🇾 Cyprus — Non-Domicile Regime (0% Dividend Tax)</option>
+              <option value="estonia">🇪🇪 Estonia / 🇱🇻 Latvia (0% Individual on Taxed Profits)</option>
+              <option value="belgium">🇧🇪 Belgium (0% up to €833/yr allowance, then 30%)</option>
+            </optgroup>
+
+            <optgroup label="Low Flat Dividend Tax (5% – 15%)">
+              <option value="greece">🇬🇷 Greece (5% Flat Dividend Tax)</option>
+              <option value="bulgaria">🇧🇬 Bulgaria (5% Flat Dividend Tax)</option>
+              <option value="romania">🇷🇴 Romania (10% Flat Dividend Tax)</option>
+              <option value="us_15">🇺🇸 United States — Standard 15% Qualified Dividends</option>
+              <option value="hungary">🇭🇺 Hungary (15% Flat Dividend Tax)</option>
+              <option value="czechia">🇨🇿 Czech Republic / 🇱🇹 Lithuania (15% Flat Tax)</option>
+            </optgroup>
+
+            <optgroup label="Standard European Flat Tax (19% – 30%)">
+              <option value="poland">🇵🇱 Poland (19% Belka Capital Gains/Dividend Tax)</option>
+              <option value="italy">🇮🇹 Italy (26% Imposta Sostitutiva)</option>
+              <option value="germany">🇩🇪 Germany (26.375% Abgeltungsteuer + €1,000 Allowance)</option>
+              <option value="austria">🇦🇹 Austria (27.5% KESt Flat Tax)</option>
+              <option value="portugal">🇵🇹 Portugal (28% Autónomo Flat Tax)</option>
+              <option value="france">🇫🇷 France (30% PFU Flat Tax)</option>
+              <option value="sweden">🇸🇪 Sweden (30% Standard Dividend Tax)</option>
+            </optgroup>
+
+            <optgroup label="Progressive Brackets &amp; Wealth Tax Regimes">
+              <option value="spain" selected>🇪🇸 Spain (19% – 28% Progressive Savings Brackets)</option>
+              <option value="uk_gia">🇬🇧 United Kingdom — General Account (£500 Allowance + 8.75%/33.75%)</option>
+              <option value="netherlands">🇳🇱 Netherlands (Box 3 Wealth Tax ~2.16% Annual Portfolio Drag)</option>
+              <option value="switzerland">🇨🇭 Switzerland (Marginal Income Tax ~25% Est.)</option>
+              <option value="denmark">🇩🇰 Denmark (27% up to ~€8.5k, then 42%)</option>
+              <option value="ireland">🇮🇪 Ireland (Marginal Income Tax + USC + PRSI — Up to 52%)</option>
+            </optgroup>
+          </select>
+          <div class="tax-note-box" id="taxNoteBox">
+            Spain taxes dividends progressively: 19% on the first €6,000, 21% (€6k–€50k), 23% (€50k–€200k), 27% (€200k–€300k), and 28% above €300k.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top: 8px;">
+        <span>2. Pick a Real Dividend ETF / REIT (or Adjust Yield)</span>
+      </div>
+
+      <div class="etf-grid" id="etfGrid">
+        <div class="etf-card active" data-yield="3.4" data-name="VHYL">
+          <div>
+            <div class="etf-top">
+              <span class="etf-ticker">VHYL</span>
+              <span class="etf-yield">3.4%</span>
+            </div>
+            <div class="etf-name">Vanguard FTSE All-World High Dividend</div>
+          </div>
+          <span class="badge badge-eu">🇪🇺 EU UCITS &amp; Global</span>
+        </div>
+
+        <div class="etf-card" data-yield="2.3" data-name="FUSD">
+          <div>
+            <div class="etf-top">
+              <span class="etf-ticker">FUSD</span>
+              <span class="etf-yield">2.3%</span>
+            </div>
+            <div class="etf-name">Fidelity US Quality Income (EU SCHD Alt.)</div>
+          </div>
+          <span class="badge badge-eu">🇪🇺 EU UCITS Tradable</span>
+        </div>
+
+        <div class="etf-card" data-yield="3.5" data-name="SCHD">
+          <div>
+            <div class="etf-top">
+              <span class="etf-ticker">SCHD</span>
+              <span class="etf-yield">3.5%</span>
+            </div>
+            <div class="etf-name">Schwab U.S. Dividend Equity ETF</div>
+          </div>
+          <span class="badge badge-us">🇺🇸 US Only (No EU KID)</span>
+        </div>
+
+        <div class="etf-card" data-yield="5.5" data-name="O">
+          <div>
+            <div class="etf-top">
+              <span class="etf-ticker">O</span>
+              <span class="etf-yield">5.5%</span>
+            </div>
+            <div class="etf-name">Realty Income Corp. (Monthly Dividend REIT)</div>
+          </div>
+          <span class="badge badge-both">🇪🇺 EU &amp; 🇺🇸 US Stock</span>
+        </div>
+
+        <div class="etf-card" data-yield="1.3" data-name="VOO / CSPX">
+          <div>
+            <div class="etf-top">
+              <span class="etf-ticker">VOO / CSPX</span>
+              <span class="etf-yield">1.3%</span>
+            </div>
+            <div class="etf-name">S&amp;P 500 Core Index (Low Dividend Yield)</div>
+          </div>
+          <span class="badge badge-both">🇺🇸 VOO / 🇪🇺 CSPX</span>
+        </div>
+      </div>
+
+      <div class="custom-yield-bar">
+        <span>Dividend Yield:</span>
+        <input type="range" id="yieldSlider" min="1.0" max="10.0" step="0.1" value="3.4" />
+        <div class="custom-yield-val" id="yieldDisplay">3.4%</div>
+      </div>
+    </section>
+
+    <section class="hero-card">
+      <div class="hero-subtitle" id="heroSubtitle">To Cover €1,200/mo Rent/Mortgage in Spain, You Need:</div>
+      <div class="hero-number" id="heroPortfolio">€472,895</div>
+      <div class="hero-metrics">
+        <div class="hero-metric-pill" id="grossNeededPill">Gross Dividends Needed: €17,970/yr</div>
+        <div class="hero-metric-pill" id="taxDragPill">Annual Tax Drag: €3,570/yr</div>
+        <div class="hero-metric-pill" id="effTaxPill">Effective Tax Rate: 19.9%</div>
+      </div>
+      <div class="tax-penalty-callout" id="taxPenaltyCallout">
+        ⚠️ Local taxes add +€49,366 to the portfolio you need compared to a 0% tax account.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>3. Country Reality Check: Same Rent/Mortgage, Different Tax Rules</span>
+        <span style="font-size: 11px; text-transform: none;">Sorted lowest → highest required capital</span>
+      </div>
+      <div class="bar-list" id="comparisonBars"></div>
+    </section>
+
+    <section class="cta-box">
+      <div class="cta-text">
+        <h3>Ready to Start Building Your Dividend Portfolio?</h3>
+        <p>Invest in European UCITS dividend ETFs (like VHYL &amp; FUSD) and US stocks with transparent multi-currency accounts and low fees on Lightyear.</p>
+      </div>
+      <a href="https://lightyear.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">
+        Explore Lightyear →
+      </a>
+    </section>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong> Built by Albert Nicosia for educational and informational purposes only—not regulated financial or tax advice. Dividend yields fluctuate, US withholding treaties (typically 15% with W-8BEN) may apply depending on fund domicile (Irish UCITS vs. US-listed), and individual tax allowances vary.
+    </p>
+  </div>
+
+  <script>
+    let currencySymbol = "€";
+
+    const countryRules = {
+      gross: {
+        name: "🌐 Gross Baseline (0% Tax)",
+        shortTag: "0% Tax",
+        note: "Shows raw pre-tax capital required before any local dividend or wealth taxes apply.",
+        calcGross: (netAnnual) => netAnnual
+      },
+      uk_isa: {
+        name: "🇬🇧 UK (Stocks & Shares ISA)",
+        shortTag: "0% Tax-Free",
+        note: "UK Stocks & Shares ISA shelters all dividends from UK income and dividend taxes (up to £20k/yr contribution limit).",
+        calcGross: (netAnnual) => netAnnual
+      },
+      us_roth: {
+        name: "🇺🇸 US (Roth IRA / 0% Bracket)",
+        shortTag: "0% Tax",
+        note: "Qualified dividends inside a Roth IRA (or within the 0% federal long-term capital gains bracket) are 0% federally taxed.",
+        calcGross: (netAnnual) => netAnnual
+      },
+      cyprus: {
+        name: "🇨🇾 Cyprus (Non-Dom Regime)",
+        shortTag: "0% Div Tax",
+        note: "Cyprus Non-Domiciled residents pay 0% Special Defence Contribution on dividends (a small ~2.65% GHS healthcare levy may apply up to an income cap).",
+        calcGross: (netAnnual) => netAnnual
+      },
+      estonia: {
+        name: "🇪🇪 Estonia / 🇱🇻 Latvia",
+        shortTag: "0% Individual",
+        note: "Corporate profits are taxed at distribution (20%–22%), so individual residents pay 0% additional personal tax on domestic/EU taxed dividends.",
+        calcGross: (netAnnual) => netAnnual
+      },
+      belgium: {
+        name: "🇧🇪 Belgium (€833 Allowance + 30%)",
+        shortTag: "30% (>€833)",
+        note: "Belgium exempts the first €833 of annual dividends via tax reclaim, taxing dividends above that at 30% withholding.",
+        calcGross: (netAnnual) => {
+          if (netAnnual <= 833) return netAnnual;
+          return 833 + (netAnnual - 833) / (1 - 0.30);
+        }
+      },
+      greece: {
+        name: "🇬🇷 Greece",
+        shortTag: "5% Flat",
+        note: "Greece applies one of Europe's lowest flat dividend tax rates at just 5%.",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.05)
+      },
+      bulgaria: {
+        name: "🇧🇬 Bulgaria",
+        shortTag: "5% Flat",
+        note: "Bulgaria taxes dividend income at a flat 5% rate.",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.05)
+      },
+      romania: {
+        name: "🇷🇴 Romania",
+        shortTag: "10% Flat",
+        note: "Romania taxes dividends at a flat 10% rate (plus capped CASS health contributions above certain annual thresholds).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.10)
+      },
+      us_15: {
+        name: "🇺🇸 United States (15% Qualified)",
+        shortTag: "15% Fed Tax",
+        note: "Most US investors pay a 15% federal tax rate on qualified dividends (state income taxes may add 0%–13% depending on state).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.15)
+      },
+      hungary: {
+        name: "🇭🇺 Hungary",
+        shortTag: "15% Flat",
+        note: "Hungary applies a 15% personal income tax on dividends (TBSZ long-term accounts can reduce this to 0% after 5 years).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.15)
+      },
+      czechia: {
+        name: "🇨🇿 Czechia / 🇱🇹 Lithuania",
+        shortTag: "15% Flat",
+        note: "Both Czechia and Lithuania apply a standard 15% flat tax on dividend income.",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.15)
+      },
+      poland: {
+        name: "🇵🇱 Poland (Belka Tax)",
+        shortTag: "19% Flat",
+        note: "Poland applies a 19% flat capital gains and dividend tax ('Belka tax') with no annual dividend allowance.",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.19)
+      },
+      italy: {
+        name: "🇮🇹 Italy",
+        shortTag: "26% Flat",
+        note: "Italy taxes dividends and capital gains at a flat 26% substitute tax (imposta sostitutiva).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.26)
+      },
+      germany: {
+        name: "🇩🇪 Germany (€1k Allowance + 26.375%)",
+        shortTag: "26.375%",
+        note: "Germany gives a €1,000 annual tax-free allowance (Sparer-Pauschbetrag), taxing dividends above it at 26.375% (25% + solidarity surcharge).",
+        calcGross: (netAnnual) => {
+          if (netAnnual <= 1000) return netAnnual;
+          return 1000 + (netAnnual - 1000) / (1 - 0.26375);
+        }
+      },
+      austria: {
+        name: "🇦🇹 Austria",
+        shortTag: "27.5% Flat",
+        note: "Austria taxes dividends at a flat 27.5% capital yields tax (KESt).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.275)
+      },
+      portugal: {
+        name: "🇵🇹 Portugal",
+        shortTag: "28% Flat",
+        note: "Portugal applies a standard 28% flat tax on dividends (or optional aggregation with marginal income tax brackets).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.28)
+      },
+      france: {
+        name: "🇫🇷 France (PFU Flat Tax)",
+        shortTag: "30% Flat",
+        note: "France's Prélèvement Forfaitaire Unique (PFU) taxes dividends at a flat 30% (12.8% income tax + 17.2% social levies).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.30)
+      },
+      sweden: {
+        name: "🇸🇪 Sweden",
+        shortTag: "30% Flat",
+        note: "Standard Swedish capital income is taxed at 30% (holding assets inside an ISK account replaces dividend tax with a low annual wealth-based flat tax).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.30)
+      },
+      spain: {
+        name: "🇪🇸 Spain (Progressive 19%–28%)",
+        shortTag: "19%–28% Tiered",
+        note: "Spain taxes savings income progressively: 19% up to €6,000, 21% (€6k–€50k), 23% (€50k–€200k), 27% (€200k–€300k), and 28% above €300k.",
+        calcGross: (netAnnual) => {
+          if (netAnnual <= 4860) return netAnnual / 0.81;
+          if (netAnnual <= 39620) return 6000 + (netAnnual - 4860) / 0.79;
+          if (netAnnual <= 155120) return 50000 + (netAnnual - 39620) / 0.77;
+          return 200000 + (netAnnual - 155120) / 0.73;
+        }
+      },
+      uk_gia: {
+        name: "🇬🇧 UK (General Account)",
+        shortTag: "8.75% / 33.75%",
+        note: "Outside an ISA, the UK gives a £500 tax-free dividend allowance, then taxes dividends at 8.75% (basic rate) or 33.75% (higher rate above £50,270 total income).",
+        calcGross: (netAnnual) => {
+          if (netAnnual <= 500) return netAnnual;
+          const basicNetCap = 500 + 37200 * (1 - 0.0875);
+          if (netAnnual <= basicNetCap) {
+            return 500 + (netAnnual - 500) / (1 - 0.0875);
+          }
+          return 37700 + (netAnnual - basicNetCap) / (1 - 0.3375);
+        }
+      },
+      netherlands: {
+        name: "🇳🇱 Netherlands (Box 3 Wealth Tax)",
+        shortTag: "~2.16% Wealth Drag",
+        note: "Instead of taxing dividends directly, the Netherlands levies Box 3 wealth tax (~36% on an assumed ~6% investment return = ~2.16% annual drag on your total portfolio above €57k).",
+        isWealthTax: true,
+        calcPortfolio: (netAnnual, yieldDecimal) => {
+          const effectiveNetYield = Math.max(0.004, yieldDecimal - 0.0216);
+          return Math.max(0, (netAnnual - 57000 * 0.0216) / effectiveNetYield);
+        }
+      },
+      switzerland: {
+        name: "🇨🇭 Switzerland (Marginal Income)",
+        shortTag: "~25% Marginal",
+        note: "Switzerland has 0% capital gains tax for private investors, but taxes dividends as ordinary income at federal + cantonal marginal rates (typically ~20%–30%).",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.25)
+      },
+      denmark: {
+        name: "🇩🇰 Denmark (27% / 42% Share Tax)",
+        shortTag: "27% → 42%",
+        note: "Denmark taxes share income at 27% up to DKK 61,000 (~€8,180) and 42% on everything above that threshold.",
+        calcGross: (netAnnual) => {
+          const thresholdNet = 8180 * 0.73;
+          if (netAnnual <= thresholdNet) return netAnnual / 0.73;
+          return 8180 + (netAnnual - thresholdNet) / 0.58;
+        }
+      },
+      ireland: {
+        name: "🇮🇪 Ireland (Up to 52% Marginal)",
+        shortTag: "Up to 52% Tax",
+        note: "Ireland taxes dividends at your full marginal income tax rate (40%) + USC (up to 8%) + PRSI (4.1%) = up to 52%, making it one of the toughest countries for dividend income.",
+        calcGross: (netAnnual) => netAnnual / (1 - 0.52)
+      }
+    };
+
+    const rentInput = document.getElementById("rentInput");
+    const rentSlider = document.getElementById("rentSlider");
+    const countrySelect = document.getElementById("countrySelect");
+    const taxNoteBox = document.getElementById("taxNoteBox");
+    const yieldSlider = document.getElementById("yieldSlider");
+    const yieldDisplay = document.getElementById("yieldDisplay");
+    const etfCards = document.querySelectorAll(".etf-card");
+    const currencyBtns = document.querySelectorAll(".currency-btn");
+
+    function formatMoney(num) {
+      return currencySymbol + Math.round(num).toLocaleString("en-US");
+    }
+
+    function computeCountryMetrics(countryKey, netAnnual, yieldPercent) {
+      const rule = countryRules[countryKey];
+      const yieldDec = yieldPercent / 100;
+
+      if (rule.isWealthTax) {
+        const portfolio = rule.calcPortfolio(netAnnual, yieldDec);
+        const grossAnnual = portfolio * yieldDec;
+        const taxPaid = Math.max(0, grossAnnual - netAnnual);
+        const effRate = grossAnnual > 0 ? (taxPaid / grossAnnual) * 100 : 0;
+        return { portfolio, grossAnnual, taxPaid, effRate };
+      }
+
+      const grossAnnual = rule.calcGross(netAnnual);
+      const portfolio = grossAnnual / yieldDec;
+      const taxPaid = Math.max(0, grossAnnual - netAnnual);
+      const effRate = grossAnnual > 0 ? (taxPaid / grossAnnual) * 100 : 0;
+      return { portfolio, grossAnnual, taxPaid, effRate };
+    }
+
+    function updateCalculator() {
+      const monthlyRent = Math.max(50, parseFloat(rentInput.value) || 1200);
+      const netAnnual = monthlyRent * 12;
+      const yieldPercent = parseFloat(yieldSlider.value) || 3.4;
+      const selectedKey = countrySelect.value;
+      const selectedRule = countryRules[selectedKey];
+
+      yieldDisplay.textContent = yieldPercent.toFixed(1) + "%";
+      taxNoteBox.textContent = selectedRule.note;
+
+      const res = computeCountryMetrics(selectedKey, netAnnual, yieldPercent);
+      const zeroTaxRes = computeCountryMetrics("gross", netAnnual, yieldPercent);
+      const extraCapitalNeeded = Math.max(0, res.portfolio - zeroTaxRes.portfolio);
+
+      const cleanCountryLabel = selectedRule.name.replace(/^[^\s]+\s/, "").split("—")[0].split("(")[0].trim();
+      document.getElementById("heroSubtitle").textContent =
+        `To Cover ${formatMoney(monthlyRent)}/mo Rent/Mortgage in ${cleanCountryLabel}, You Need:`;
+      document.getElementById("heroPortfolio").textContent = formatMoney(res.portfolio);
+      document.getElementById("grossNeededPill").textContent =
+        `Gross Dividends Needed: ${formatMoney(res.grossAnnual)}/yr`;
+      document.getElementById("taxDragPill").textContent =
+        `Annual Tax Drag: ${formatMoney(res.taxPaid)}/yr`;
+      document.getElementById("effTaxPill").textContent =
+        `Effective Tax Rate: ${res.effRate.toFixed(1)}%`;
+
+      const penaltyEl = document.getElementById("taxPenaltyCallout");
+      if (extraCapitalNeeded < 50) {
+        penaltyEl.textContent =
+          `✅ 0% Tax Advantage: You avoid paying any extra portfolio penalty for taxes!`;
+      } else {
+        penaltyEl.textContent =
+          `⚠️ Local taxes add +${formatMoney(extraCapitalNeeded)} to the portfolio you need compared to a 0% tax account.`;
+      }
+
+      const benchmarkKeys = ["uk_isa", "us_15", "germany", "spain", "france", "netherlands", "ireland"];
+      if (!benchmarkKeys.includes(selectedKey) && selectedKey !== "gross") {
+        benchmarkKeys.push(selectedKey);
+      }
+
+      const barData = benchmarkKeys.map((key) => {
+        const metrics = computeCountryMetrics(key, netAnnual, yieldPercent);
+        return {
+          key,
+          name: countryRules[key].name,
+          shortTag: countryRules[key].shortTag,
+          portfolio: metrics.portfolio
+        };
+      });
+
+      barData.sort((a, b) => a.portfolio - b.portfolio);
+      const maxPortfolio = Math.max(...barData.map((d) => d.portfolio));
+
+      const barsContainer = document.getElementById("comparisonBars");
+      barsContainer.innerHTML = "";
+
+      barData.forEach((item, idx) => {
+        const widthPct = Math.max(8, (item.portfolio / maxPortfolio) * 100);
+        const isSelected = item.key === selectedKey;
+        let barColorClass = "";
+        if (isSelected) barColorClass = "selected-bar";
+        else if (idx === 0) barColorClass = "best-bar";
+        else if (idx === barData.length - 1) barColorClass = "worst-bar";
+
+        const row = document.createElement("div");
+        row.className = "bar-item";
+        row.innerHTML = `
+          <div class="bar-header">
+            <div>
+              <span class="bar-country ${isSelected ? "selected-highlight" : ""}">
+                ${item.name} ${isSelected ? "★" : ""}
+              </span>
+              <span class="bar-tax-tag">(${item.shortTag})</span>
+            </div>
+            <div class="bar-amount">${formatMoney(item.portfolio)}</div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${barColorClass}" style="width: ${widthPct.toFixed(1)}%"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+    }
+
+    rentSlider.addEventListener("input", () => {
+      rentInput.value = rentSlider.value;
+      updateCalculator();
+    });
+
+    rentInput.addEventListener("input", () => {
+      const val = Math.min(5000, Math.max(300, parseFloat(rentInput.value) || 300));
+      rentSlider.value = val;
+      updateCalculator();
+    });
+
+    countrySelect.addEventListener("change", updateCalculator);
+
+    etfCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        etfCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        yieldSlider.value = card.dataset.yield;
+        updateCalculator();
+      });
+    });
+
+    yieldSlider.addEventListener("input", () => {
+      etfCards.forEach((c) => c.classList.remove("active"));
+      updateCalculator();
+    });
+
+    currencyBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currencyBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currencySymbol = btn.dataset.symbol;
+        document.getElementById("currencyPrefix").textContent = currencySymbol;
+        document.getElementById("minHint").textContent = currencySymbol + "300/mo";
+        document.getElementById("midHint").textContent = currencySymbol + "2,500/mo";
+        document.getElementById("maxHint").textContent = currencySymbol + "5,000/mo";
+        updateCalculator();
+      });
+    });
+
+    updateCalculator();
+  </script>
+</body>
+</html>
+
+
+
