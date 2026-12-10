@@ -404,7 +404,7 @@
             <optgroup label="Low Flat Dividend Tax (5% – 15%)">
               <option value="greece">🇬🇷 Greece (5% Flat Dividend Tax)</option>
               <option value="bulgaria">🇧🇬 Bulgaria (5% Flat Dividend Tax)</option>
-              <option value="romania">🇷🇴 Romania (10% Flat Dividend Tax)</option>
+              <option value="romania">🇷🇴 Romania (16% Flat Dividend Tax)</option>
               <option value="us_15">🇺🇸 United States — Standard 15% Qualified Dividends</option>
               <option value="hungary">🇭🇺 Hungary (15% Flat Dividend Tax)</option>
               <option value="czechia">🇨🇿 Czech Republic / 🇱🇹 Lithuania (15% Flat Tax)</option>
@@ -422,7 +422,7 @@
 
             <optgroup label="Progressive Brackets &amp; Wealth Tax Regimes">
               <option value="spain" selected>🇪🇸 Spain (19% – 28% Progressive Savings Brackets)</option>
-              <option value="uk_gia">🇬🇧 United Kingdom — General Account (£500 Allowance + 8.75%/33.75%)</option>
+              <option value="uk_gia">🇬🇧 United Kingdom — General Account (£500 Allowance + 10.75%/35.75%)</option>
               <option value="netherlands">🇳🇱 Netherlands (Box 3 Wealth Tax ~2.16% Annual Portfolio Drag)</option>
               <option value="switzerland">🇨🇭 Switzerland (Marginal Income Tax ~25% Est.)</option>
               <option value="denmark">🇩🇰 Denmark (27% up to ~€8.5k, then 42%)</option>
@@ -596,8 +596,8 @@
       },
       romania: {
         name: "🇷🇴 Romania",
-        shortTag: "10% Flat",
-        note: "Romania taxes dividends at a flat 10% rate (plus capped CASS health contributions above certain annual thresholds).",
+        shortTag: "16% Flat",
+        note: "Romania taxes dividends at a flat 16% rate (plus capped CASS health contributions above certain annual thresholds).",
         calcGross: (netAnnual) => netAnnual / (1 - 0.10)
       },
       us_15: {
@@ -676,8 +676,8 @@
       },
       uk_gia: {
         name: "🇬🇧 UK (General Account)",
-        shortTag: "8.75% / 33.75%",
-        note: "Outside an ISA, the UK gives a £500 tax-free dividend allowance, then taxes dividends at 8.75% (basic rate) or 33.75% (higher rate above £50,270 total income).",
+        shortTag: "10.75% / 35.75%",
+        note: "Outside an ISA, the UK gives a £500 tax-free dividend allowance, then taxes dividends at 10.75% (basic rate) or 35.75% (higher rate above £50,270 total income).",
         calcGross: (netAnnual) => {
           if (netAnnual <= 500) return netAnnual;
           const basicNetCap = 500 + 37200 * (1 - 0.0875);
