@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What If Dividends Paid Your Rent/Mortgage? | Albert Nicosia</title>
+  <title>What If You Invested Your Daily Habit in Dividends? | Albert Nicosia</title>
   <style>
     :root {
       --bg-page: #F4F6F8;
@@ -13,15 +13,12 @@
       --teal: #116B63;
       --teal-hover: #0D544E;
       --teal-light: #E6F2F1;
+      --emerald: #10B981;
+      --coral: #DC2626;
+      --coral-light: #FEF2F2;
       --text-main: #1E2226;
       --text-muted: #5A6470;
       --border: #DCE1E7;
-      --eu-badge-bg: #E3F2FD;
-      --eu-badge-text: #0D47A1;
-      --us-badge-bg: #FFF3E0;
-      --us-badge-text: #B25000;
-      --both-badge-bg: #E6F2F1;
-      --both-badge-text: #0D544E;
     }
 
     * {
@@ -34,24 +31,24 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
-      padding: 20px 16px 48px;
+      padding: 20px 16px 44px;
       line-height: 1.5;
       border-radius: 25px;
       overflow-x: hidden;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
-    /* Header */
+        /* Simple Header */
     .header {
       background: var(--charcoal);
       color: #FFFFFF;
-      padding: 24px 28px;
-      border-radius: 14px;
-      margin-bottom: 20px;
+      padding: 22px 26px;
+      border-radius: 25px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -60,34 +57,31 @@
       box-shadow: 0 6px 20px rgba(30, 34, 38, 0.12);
     }
 
-    .brand-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #6EE7D8;
-      margin-bottom: 6px;
-    }
-
     .header h1 {
-      font-size: 24px;
+      font-size: clamp(20px, 3vw, 25px);
       font-weight: 800;
       line-height: 1.25;
-      margin-bottom: 6px;
     }
 
-    .header p {
-      font-size: 14px;
-      color: #CBD5E1;
-      max-width: 620px;
+    .currency-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .currency-prompt {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #A7F3D0;
+      white-space: nowrap;
     }
 
     .currency-toggle {
       display: flex;
       background: var(--charcoal-soft);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid #3E464E;
     }
 
@@ -97,8 +91,8 @@
       color: #CBD5E1;
       font-weight: 700;
       font-size: 14px;
-      padding: 8px 14px;
-      border-radius: 7px;
+      padding: 7px 14px;
+      border-radius: 9px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -112,74 +106,83 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 25px;
       padding: 24px 26px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .controls-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 18px;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 820px) {
       .controls-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .control-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .control-box {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .control-header label {
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--charcoal);
     }
 
-    .rent-input-row {
+    .live-badge {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .input-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .currency-prefix {
-      font-size: 20px;
+    .prefix {
+      font-size: 18px;
       font-weight: 800;
       color: var(--teal);
     }
 
-    input[type="number"], select {
+    input[type="number"] {
       width: 100%;
-      padding: 11px 14px;
+      padding: 8px 12px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--charcoal);
-      background: #F9FAFB;
+      background: #FFFFFF;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    input[type="number"]:focus, select:focus {
+    input[type="number"]:focus {
       border-color: var(--teal);
-      background: #FFFFFF;
     }
 
     input[type="range"] {
@@ -187,154 +190,259 @@
       accent-color: var(--teal);
       cursor: pointer;
       height: 6px;
+      margin: 4px 0;
     }
 
     .slider-hints {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
-    .tax-note-box {
+    .sub-readout {
       margin-top: 10px;
       font-size: 12.5px;
+      font-weight: 700;
       color: var(--text-muted);
-      background: #F8FAFC;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border-left: 3px solid var(--teal);
-    }
-
-    /* ETF Presets */
-    .etf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .etf-card {
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
       background: #FFFFFF;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
     }
 
-    .etf-card:hover {
-      border-color: var(--teal);
-      transform: translateY(-1px);
+    .preset-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
     }
 
-    .etf-card.active {
-      border-color: var(--teal);
-      background: var(--teal-light);
-      box-shadow: 0 0 0 1px var(--teal);
-    }
-
-    .etf-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .etf-ticker {
-      font-size: 16px;
-      font-weight: 800;
+    .preset-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--charcoal);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      line-height: 1.25;
     }
 
-    .etf-yield {
-      font-size: 15px;
-      font-weight: 800;
+    .preset-btn span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 900;
       color: var(--teal);
     }
 
-    .etf-name {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      line-height: 1.3;
+    .preset-btn.active {
+      background: var(--teal-light);
+      border-color: var(--teal);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 5px;
-      width: fit-content;
-    }
-
-    .badge-eu { background: var(--eu-badge-bg); color: var(--eu-badge-text); }
-    .badge-us { background: var(--us-badge-bg); color: var(--us-badge-text); }
-    .badge-both { background: var(--both-badge-bg); color: var(--both-badge-text); }
-
-    .custom-yield-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #F8FAFC;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .custom-yield-bar span { font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .custom-yield-val { font-size: 15px; font-weight: 800; color: var(--teal); min-width: 48px; text-align: right; }
-
-    /* Hero Takeaway Banner */
-    .hero-card {
-      background: linear-gradient(135deg, var(--charcoal) 0%, #163835 55%, var(--teal) 100%);
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 28px 26px;
-      margin-bottom: 20px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(17, 107, 99, 0.22);
-    }
-
-    .hero-subtitle { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #A7F3D0; margin-bottom: 8px; }
-    .hero-number { font-size: clamp(36px, 6vw, 54px); font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-bottom: 14px; }
-    .hero-metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 14px; color: #E2E8F0; margin-bottom: 14px; }
-    .hero-metric-pill { background: rgba(255, 255, 255, 0.1); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); }
-    .tax-penalty-callout { display: inline-block; background: rgba(0, 0, 0, 0.32); color: #FDE68A; font-size: 13.5px; font-weight: 700; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(253, 230, 138, 0.3); }
-
-    /* Comparison Bars & CTA */
-    .bar-list { display: flex; flex-direction: column; gap: 14px; }
-    .bar-item { display: flex; flex-direction: column; gap: 5px; }
-    .bar-header { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
-    .bar-country { font-weight: 700; color: var(--charcoal); }
-    .bar-country.selected-highlight { color: var(--teal); }
-    .bar-tax-tag { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
-    .bar-amount { font-weight: 800; font-size: 15px; color: var(--charcoal); }
-    .bar-track { width: 100%; height: 14px; background: #E9EEF2; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #64748B; border-radius: 999px; transition: width 0.35s ease; }
-    .bar-fill.selected-bar { background: var(--teal); }
-    .bar-fill.best-bar { background: #10B981; }
-    .bar-fill.worst-bar { background: #DC2626; }
-
-    .cta-box {
-      background: var(--charcoal);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 24px 26px;
+    /* Inflation Strip */
+    .inflation-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
     }
 
-    .cta-text h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-    .cta-text p { font-size: 13.5px; color: #CBD5E1; max-width: 520px; }
+    .inf-toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inf-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: #FFFFFF;
+      color: var(--teal);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .inf-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    .inf-slider-wrap span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Visual Comparison & Chart */
+    .comparison-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 650px) {
+      .comparison-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      border-radius: 20px;
+      padding: 20px 22px;
+      position: relative;
+    }
+
+    .stat-spent {
+      background: var(--coral-light);
+      border: 1.5px solid #FECACA;
+    }
+
+    .stat-invested {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #163835 55%, var(--teal) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(17, 107, 99, 0.2);
+    }
+
+    .stat-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+
+    .stat-spent .stat-tag { color: var(--coral); }
+    .stat-invested .stat-tag { color: #A7F3D0; }
+
+    .stat-big {
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-spent .stat-big { color: #991B1B; }
+    .stat-sub { font-size: 13px; opacity: 0.88; }
+
+    .wealth-gain-banner {
+      background: var(--teal-light);
+      border: 1.5px solid #99F6E4;
+      color: #0D544E;
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 14px 10px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .chart-hover-readout {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    svg#growthChart {
+      width: 100%;
+      height: 290px;
+      display: block;
+      cursor: crosshair;
+      overflow: visible;
+    }
+
+    /* CTA & Disclaimer */
+    .cta-box {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-radius: 25px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-text h3 { font-size: 17.5px; font-weight: 800; margin-bottom: 4px; }
+    .cta-text p { font-size: 13.5px; color: #CBD5E1; max-width: 540px; }
 
     .cta-btn {
       display: inline-block;
@@ -342,517 +450,418 @@
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 800;
-      font-size: 15px;
-      padding: 14px 24px;
-      border-radius: 10px;
+      font-size: 14.5px;
+      padding: 13px 22px;
+      border-radius: 12px;
       transition: background 0.15s ease, transform 0.15s ease;
       white-space: nowrap;
     }
 
     .cta-btn:hover { background: var(--teal-hover); transform: translateY(-1px); }
-    .disclaimer { margin-top: 18px; font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+
+    .disclaimer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
   </style>
 </head>
 
-<body>
+  <body>
   <div class="container">
     <header class="header">
-      <div>
-        <h1>What If Dividends Paid Your Rent/Mortgage?</h1>
-        <p>Choose your currency to start -></p>
-      </div>
-      <div class="currency-toggle" role="group" aria-label="Currency selector">
-        <button class="currency-btn active" data-curr="EUR" data-symbol="€">€ EUR</button>
-        <button class="currency-btn" data-curr="USD" data-symbol="$">$ USD</button>
-        <button class="currency-btn" data-curr="GBP" data-symbol="£">£ GBP</button>
+      <h1>What If You Invested Your Daily Habit in Dividends?</h1>
+      <div class="currency-wrap">
+        <span class="currency-prompt">Choose your currency to start →</span>
+        <div class="currency-toggle" role="group" aria-label="Currency selector">
+          <button class="currency-btn active" data-symbol="€">€ EUR</button>
+          <button class="currency-btn" data-symbol="$">$ USD</button>
+          <button class="currency-btn" data-symbol="£">£ GBP</button>
+        </div>
       </div>
     </header>
 
     <section class="card">
-      <div class="section-title">
-        <span>1. Your Monthly Housing Target &amp; Tax Country</span>
-      </div>
-
       <div class="controls-grid">
-        <div class="control-group">
-          <label for="rentInput">Monthly Rent or Mortgage Payment (After Tax)</label>
-          <div class="rent-input-row">
-            <span class="currency-prefix" id="currencyPrefix">€</span>
-            <input type="number" id="rentInput" min="200" max="15000" step="50" value="1200" />
+        <!-- Input 1: Daily Habit Cost -->
+        <div class="control-box">
+          <div>
+            <div class="control-header">
+              <label for="dailyInput">Daily Habit Cost</label>
+              <span class="live-badge" id="dailyBadge">€5/day</span>
+            </div>
+            <div class="input-row">
+              <span class="prefix" id="currencyPrefix">€</span>
+              <input type="number" id="dailyInput" min="1" max="100" step="0.5" value="5" />
+            </div>
+            <input type="range" id="dailySlider" min="1" max="50" step="0.5" value="5" />
+            <div class="slider-hints">
+              <span id="dailyMinHint">€1/day</span>
+              <span id="dailyMidHint">€25/day</span>
+              <span id="dailyMaxHint">€50/day</span>
+            </div>
           </div>
-          <input type="range" id="rentSlider" min="300" max="5000" step="50" value="1200" />
-          <div class="slider-hints">
-            <span id="minHint">€300/mo</span>
-            <span id="midHint">€2,500/mo</span>
-            <span id="maxHint">€5,000/mo</span>
+          <div class="sub-readout" id="monthlyEquivalent">
+            Equals <strong>€152/month</strong> or <strong>€1,825/year</strong>
           </div>
         </div>
 
-        <div class="control-group">
-          <label for="countrySelect">Country / Tax Regime</label>
-          <select id="countrySelect">
-            <optgroup label="0% Tax-Free / Special Allowances">
-              <option value="gross">🌐 Gross Baseline (0% Tax — Before Local Taxes)</option>
-              <option value="uk_isa">🇬🇧 United Kingdom — Stocks &amp; Shares ISA (0% Tax-Free)</option>
-              <option value="us_roth">🇺🇸 United States — Roth IRA / 0% Qualified Bracket</option>
-              <option value="cyprus">🇨🇾 Cyprus — Non-Domicile Regime (0% Dividend Tax)</option>
-              <option value="estonia">🇪🇪 Estonia / 🇱🇻 Latvia (0% Individual on Taxed Profits)</option>
-              <option value="belgium">🇧🇪 Belgium (0% up to €833/yr allowance, then 30%)</option>
-            </optgroup>
+        <!-- Input 2: Time Horizon (1 to 70 Years) -->
+        <div class="control-box">
+          <div>
+            <div class="control-header">
+              <label for="yearsSlider">Time Horizon</label>
+              <span class="live-badge" id="yearsBadge">25 Years</span>
+            </div>
+            <input type="range" id="yearsSlider" min="1" max="70" step="1" value="25" style="margin-top: 18px;" />
+            <div class="slider-hints">
+              <span>1 yr</span>
+              <span>35 yrs</span>
+              <span>70 yrs</span>
+            </div>
+          </div>
+          <div class="sub-readout" id="horizonNote">
+            Consistency beats timing over <strong>25 years</strong>
+          </div>
+        </div>
 
-            <optgroup label="Low Flat Dividend Tax (5% – 15%)">
-              <option value="greece">🇬🇷 Greece (5% Flat Dividend Tax)</option>
-              <option value="bulgaria">🇧🇬 Bulgaria (5% Flat Dividend Tax)</option>
-              <option value="romania">🇷🇴 Romania (16% Flat Dividend Tax)</option>
-              <option value="us_15">🇺🇸 United States — Standard 15% Qualified Dividends</option>
-              <option value="hungary">🇭🇺 Hungary (15% Flat Dividend Tax)</option>
-              <option value="czechia">🇨🇿 Czech Republic / 🇱🇹 Lithuania (15% Flat Tax)</option>
-            </optgroup>
-
-            <optgroup label="Standard European Flat Tax (19% – 30%)">
-              <option value="poland">🇵🇱 Poland (19% Belka Capital Gains/Dividend Tax)</option>
-              <option value="italy">🇮🇹 Italy (26% Imposta Sostitutiva)</option>
-              <option value="germany">🇩🇪 Germany (26.375% Abgeltungsteuer + €1,000 Allowance)</option>
-              <option value="austria">🇦🇹 Austria (27.5% KESt Flat Tax)</option>
-              <option value="portugal">🇵🇹 Portugal (28% Autónomo Flat Tax)</option>
-              <option value="france">🇫🇷 France (30% PFU Flat Tax)</option>
-              <option value="sweden">🇸🇪 Sweden (30% Standard Dividend Tax)</option>
-            </optgroup>
-
-            <optgroup label="Progressive Brackets &amp; Wealth Tax Regimes">
-              <option value="spain" selected>🇪🇸 Spain (19% – 28% Progressive Savings Brackets)</option>
-              <option value="uk_gia">🇬🇧 United Kingdom — General Account (£500 Allowance + 10.75%/35.75%)</option>
-              <option value="netherlands">🇳🇱 Netherlands (Box 3 Wealth Tax ~2.16% Annual Portfolio Drag)</option>
-              <option value="switzerland">🇨🇭 Switzerland (Marginal Income Tax ~25% Est.)</option>
-              <option value="denmark">🇩🇰 Denmark (27% up to ~€8.5k, then 42%)</option>
-              <option value="ireland">🇮🇪 Ireland (Marginal Income Tax + USC + PRSI — Up to 52%)</option>
-            </optgroup>
-          </select>
-          <div class="tax-note-box" id="taxNoteBox">
-            Spain taxes dividends progressively: 19% on the first €6,000, 21% (€6k–€50k), 23% (€50k–€200k), 27% (€200k–€300k), and 28% above €300k.
+        <!-- Input 3: Total Return (Growth + Reinvested Dividends) -->
+        <div class="control-box">
+          <div>
+            <div class="control-header">
+              <label for="returnSlider">Total Return (Growth + Divs)</label>
+              <span class="live-badge" id="returnBadge">8.0%/yr</span>
+            </div>
+            <input type="range" id="returnSlider" min="1.0" max="12.0" step="0.5" value="8.0" style="margin-top: 18px;" />
+            <div class="slider-hints">
+              <span>1%</span>
+              <span>6.5%</span>
+              <span>12%</span>
+            </div>
+          </div>
+          <div class="preset-pills">
+            <button class="preset-btn" data-ret="6.0">Conservative<span>6.0%</span></button>
+            <button class="preset-btn active" data-ret="8.0">Div. Growth<span>8.0%</span></button>
+            <button class="preset-btn" data-ret="10.0">Broad Market<span>10.0%</span></button>
           </div>
         </div>
       </div>
 
-      <div class="section-title" style="margin-top: 8px; margin-bottom: 6px;">
-        <span>2. Match your exact yield (or pick a preset)</span>
-      </div>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-        The following ETFs are examples only. For maximum precision, use the slider below to match the live yield of the ETF or dividend stock you are looking at.
-      </p>
-
-      <div class="etf-grid" id="etfGrid">
-        <div class="etf-card active" data-yield="2.5" data-name="VHYL">
-          <div>
-            <div class="etf-top">
-              <span class="etf-ticker">VHYL</span>
-              <span class="etf-yield">~2.5%</span>
-            </div>
-            <div class="etf-name">Vanguard FTSE All-World High Dividend</div>
+            <!-- Inflation Toggle & Rate Slider -->
+      <div class="inflation-bar">
+        <div class="inf-toggle-group">
+          <span class="inf-label">Inflation Adjustment:</span>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnReal" data-mode="real">Today's Purchasing Power</button>
+            <button class="mode-btn" id="btnNominal" data-mode="nominal">Raw Future Value</button>
           </div>
-          <span class="badge badge-eu">🇪🇺 EU UCITS &amp; Global</span>
         </div>
-
-        <div class="etf-card" data-yield="3.5" data-name="SCHD">
-          <div>
-            <div class="etf-top">
-              <span class="etf-ticker">SCHD</span>
-              <span class="etf-yield">~3.5%</span>
-            </div>
-            <div class="etf-name">Schwab U.S. Dividend Equity ETF</div>
-          </div>
-          <span class="badge badge-us">🇺🇸 US Only (No EU KID)</span>
+        <div class="inf-slider-wrap" id="infSliderWrap">
+          <span>Est. Inflation:</span>
+          <input type="range" id="inflationSlider" min="0" max="5.0" step="0.5" value="2.5" />
+          <strong id="inflationDisplay" style="color: var(--charcoal); font-size: 13px; min-width: 38px;">2.5%</strong>
         </div>
-
-        <div class="etf-card" data-yield="5.5" data-name="O">
-          <div>
-            <div class="etf-top">
-              <span class="etf-ticker">O</span>
-              <span class="etf-yield">~5.5%</span>
-            </div>
-            <div class="etf-name">Realty Income Corp. (Monthly REIT)</div>
-          </div>
-          <span class="badge badge-both">🇪🇺 EU &amp; 🇺🇸 US Stock</span>
-        </div>
-
-        <div class="etf-card" data-yield="1.3" data-name="VOO / CSPX">
-          <div>
-            <div class="etf-top">
-              <span class="etf-ticker">VOO / CSPX</span>
-              <span class="etf-yield">~1.3%</span>
-            </div>
-            <div class="etf-name">S&amp;P 500 Core Index (Low Yield)</div>
-          </div>
-          <span class="badge badge-both">🇺🇸 VOO / 🇪🇺 CSPX</span>
-        </div>
-      </div>
-
-      <div class="custom-yield-bar">
-        <span>Dividend Yield:</span>
-        <input type="range" id="yieldSlider" min="1.0" max="20.0" step="0.1" value="3.4" />
-        <div class="custom-yield-val" id="yieldDisplay">3.4%</div>
       </div>
     </section>
 
-    <section class="hero-card">
-      <div class="hero-subtitle" id="heroSubtitle">To Cover €1,200/mo Rent/Mortgage in Spain, You Need:</div>
-      <div class="hero-number" id="heroPortfolio">€472,895</div>
-      <div class="hero-metrics">
-        <div class="hero-metric-pill" id="grossNeededPill">Gross Dividends Needed: €17,970/yr</div>
-        <div class="hero-metric-pill" id="taxDragPill">Annual Tax Drag: €3,570/yr</div>
-        <div class="hero-metric-pill" id="effTaxPill">Effective Tax Rate: 19.9%</div>
-      </div>
-      <div class="tax-penalty-callout" id="taxPenaltyCallout">
-        ⚠️ Local taxes add +€49,366 to the portfolio you need compared to a 0% tax account.
-      </div>
-    </section>
-
+    <!-- Central Visual Comparison & Dual-Curve Chart -->
     <section class="card">
-      <div class="section-title">
-        <span>3. Country Reality Check: Same Rent/Mortgage, Different Tax Rules</span>
-        <span style="font-size: 11px; text-transform: none;">Sorted lowest → highest required capital</span>
+      <div class="comparison-cards">
+        <div class="stat-card stat-spent">
+          <div class="stat-tag" id="spentTag">💸 Money Spent &amp; Gone Forever (25 Yrs)</div>
+          <div class="stat-big" id="spentTotal">€45,625</div>
+          <div class="stat-sub" id="spentSub">100% consumed—€0 left in your bank account</div>
+        </div>
+
+        <div class="stat-card stat-invested">
+          <div class="stat-tag" id="investedTag">📈 Invested With Dividends Reinvested (25 Yrs)</div>
+          <div class="stat-big" id="investedTotal">€107,842</div>
+          <div class="stat-sub" id="investedSub">In today's purchasing power (adjusted for 2.5% inflation)</div>
+        </div>
       </div>
-      <div class="bar-list" id="comparisonBars"></div>
+
+      <div class="wealth-gain-banner" id="wealthGainBanner">
+        🚀 Compounding Difference: You end up +€62,217 richer—and 58% of your portfolio comes from free dividend &amp; market growth!
+      </div>
+
+      <div class="chart-wrapper">
+        <div class="chart-legend">
+          <div class="legend-items">
+            <span><i class="legend-dot" style="background: var(--teal);"></i>Portfolio Value (Growing)</span>
+            <span><i class="legend-dot" style="background: var(--coral);"></i>Cumulative Cash Spent (Lost)</span>
+          </div>
+          <div class="chart-hover-readout" id="hoverReadout">
+            Hover or tap the chart to inspect any year
+          </div>
+        </div>
+        <svg id="growthChart" viewBox="0 0 840 290" preserveAspectRatio="none"></svg>
+      </div>
     </section>
 
+    <!-- Trade Republic CTA -->
     <section class="cta-box">
       <div class="cta-text">
-        <h3>Ready to Start Building Your Dividend Portfolio?</h3>
-        <p>Invest in European UCITS dividend ETFs (like VHYL &amp; FUSD) and US stocks with transparent multi-currency accounts and low fees on Lightyear.</p>
+        <h3>Want to Turn Your Daily Habit Into an Automated ETF Plan?</h3>
+        <p>Set up automated weekly or monthly ETF and dividend stock savings plans in minutes with low, transparent fees on Trade Republic.</p>
       </div>
-      <a href="https://lightyear.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">
-        Explore Lightyear →
+      <a href="https://traderepublic.com" target="_blank" rel="noopener noreferrer" class="cta-btn">
+        Explore Trade Republic →
       </a>
     </section>
 
     <p class="disclaimer">
-      <strong>Disclaimer:</strong> Built by Albert Nicosia for educational and informational purposes only—not regulated financial or tax advice. Dividend yields fluctuate, US withholding treaties (typically 15% with W-8BEN) may apply depending on fund domicile (Irish UCITS vs. US-listed), and individual tax allowances vary.
+      <strong>Disclaimer:</strong> Built by Albert Nicosia for educational and illustrative purposes only—not financial advice. Assumes monthly contributions equal to your daily habit cost with dividends reinvested. Historical returns are not guaranteed, and local taxes or broker fees are not deducted.
     </p>
   </div>
 
   <script>
     let currencySymbol = "€";
+    let inflationMode = "real"; // "real" (purchasing power) or "nominal" (raw future value)
+    let latestSeries = [];
 
-    const countryRules = {
-      gross: {
-        name: "🌐 Gross Baseline (0% Tax)",
-        shortTag: "0% Tax",
-        note: "Shows raw pre-tax capital required before any local dividend or wealth taxes apply.",
-        calcGross: (netAnnual) => netAnnual
-      },
-      uk_isa: {
-        name: "🇬🇧 UK (Stocks & Shares ISA)",
-        shortTag: "0% Tax-Free",
-        note: "UK Stocks & Shares ISA shelters all dividends from UK income and dividend taxes (up to £20k/yr contribution limit).",
-        calcGross: (netAnnual) => netAnnual
-      },
-      us_roth: {
-        name: "🇺🇸 US (Roth IRA / 0% Bracket)",
-        shortTag: "0% Tax",
-        note: "Qualified dividends inside a Roth IRA (or within the 0% federal long-term capital gains bracket) are 0% federally taxed.",
-        calcGross: (netAnnual) => netAnnual
-      },
-      cyprus: {
-        name: "🇨🇾 Cyprus (Non-Dom Regime)",
-        shortTag: "0% Div Tax",
-        note: "Cyprus Non-Domiciled residents pay 0% Special Defence Contribution on dividends (a small ~2.65% GHS healthcare levy may apply up to an income cap).",
-        calcGross: (netAnnual) => netAnnual
-      },
-      estonia: {
-        name: "🇪🇪 Estonia / 🇱🇻 Latvia",
-        shortTag: "0% Individual",
-        note: "Corporate profits are taxed at distribution (20%–22%), so individual residents pay 0% additional personal tax on domestic/EU taxed dividends.",
-        calcGross: (netAnnual) => netAnnual
-      },
-      belgium: {
-        name: "🇧🇪 Belgium (€833 Allowance + 30%)",
-        shortTag: "30% (>€833)",
-        note: "Belgium exempts the first €833 of annual dividends via tax reclaim, taxing dividends above that at 30% withholding.",
-        calcGross: (netAnnual) => {
-          if (netAnnual <= 833) return netAnnual;
-          return 833 + (netAnnual - 833) / (1 - 0.30);
-        }
-      },
-      greece: {
-        name: "🇬🇷 Greece",
-        shortTag: "5% Flat",
-        note: "Greece applies one of Europe's lowest flat dividend tax rates at just 5%.",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.05)
-      },
-      bulgaria: {
-        name: "🇧🇬 Bulgaria",
-        shortTag: "5% Flat",
-        note: "Bulgaria taxes dividend income at a flat 5% rate.",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.05)
-      },
-      romania: {
-        name: "🇷🇴 Romania",
-        shortTag: "16% Flat",
-        note: "Romania taxes dividends at a flat 16% rate (plus capped CASS health contributions above certain annual thresholds).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.10)
-      },
-      us_15: {
-        name: "🇺🇸 United States (15% Qualified)",
-        shortTag: "15% Fed Tax",
-        note: "Most US investors pay a 15% federal tax rate on qualified dividends (state income taxes may add 0%–13% depending on state).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.15)
-      },
-      hungary: {
-        name: "🇭🇺 Hungary",
-        shortTag: "15% Flat",
-        note: "Hungary applies a 15% personal income tax on dividends (TBSZ long-term accounts can reduce this to 0% after 5 years).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.15)
-      },
-      czechia: {
-        name: "🇨🇿 Czechia / 🇱🇹 Lithuania",
-        shortTag: "15% Flat",
-        note: "Both Czechia and Lithuania apply a standard 15% flat tax on dividend income.",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.15)
-      },
-      poland: {
-        name: "🇵🇱 Poland (Belka Tax)",
-        shortTag: "19% Flat",
-        note: "Poland applies a 19% flat capital gains and dividend tax ('Belka tax') with no annual dividend allowance.",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.19)
-      },
-      italy: {
-        name: "🇮🇹 Italy",
-        shortTag: "26% Flat",
-        note: "Italy taxes dividends and capital gains at a flat 26% substitute tax (imposta sostitutiva).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.26)
-      },
-      germany: {
-        name: "🇩🇪 Germany (€1k Allowance + 26.375%)",
-        shortTag: "26.375%",
-        note: "Germany gives a €1,000 annual tax-free allowance (Sparer-Pauschbetrag), taxing dividends above it at 26.375% (25% + solidarity surcharge).",
-        calcGross: (netAnnual) => {
-          if (netAnnual <= 1000) return netAnnual;
-          return 1000 + (netAnnual - 1000) / (1 - 0.26375);
-        }
-      },
-      austria: {
-        name: "🇦🇹 Austria",
-        shortTag: "27.5% Flat",
-        note: "Austria taxes dividends at a flat 27.5% capital yields tax (KESt).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.275)
-      },
-      portugal: {
-        name: "🇵🇹 Portugal",
-        shortTag: "28% Flat",
-        note: "Portugal applies a standard 28% flat tax on dividends (or optional aggregation with marginal income tax brackets).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.28)
-      },
-      france: {
-        name: "🇫🇷 France (PFU Flat Tax)",
-        shortTag: "30% Flat",
-        note: "France's Prélèvement Forfaitaire Unique (PFU) taxes dividends at a flat 30% (12.8% income tax + 17.2% social levies).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.30)
-      },
-      sweden: {
-        name: "🇸🇪 Sweden",
-        shortTag: "30% Flat",
-        note: "Standard Swedish capital income is taxed at 30% (holding assets inside an ISK account replaces dividend tax with a low annual wealth-based flat tax).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.30)
-      },
-      spain: {
-        name: "🇪🇸 Spain (Progressive 19%–28%)",
-        shortTag: "19%–28% Tiered",
-        note: "Spain taxes savings income progressively: 19% up to €6,000, 21% (€6k–€50k), 23% (€50k–€200k), 27% (€200k–€300k), and 28% above €300k.",
-        calcGross: (netAnnual) => {
-          if (netAnnual <= 4860) return netAnnual / 0.81;
-          if (netAnnual <= 39620) return 6000 + (netAnnual - 4860) / 0.79;
-          if (netAnnual <= 155120) return 50000 + (netAnnual - 39620) / 0.77;
-          return 200000 + (netAnnual - 155120) / 0.73;
-        }
-      },
-      uk_gia: {
-        name: "🇬🇧 UK (General Account)",
-        shortTag: "10.75% / 35.75%",
-        note: "Outside an ISA, the UK gives a £500 tax-free dividend allowance, then taxes dividends at 10.75% (basic rate) or 35.75% (higher rate above £50,270 total income).",
-        calcGross: (netAnnual) => {
-          if (netAnnual <= 500) return netAnnual;
-          const basicNetCap = 500 + 37200 * (1 - 0.0875);
-          if (netAnnual <= basicNetCap) {
-            return 500 + (netAnnual - 500) / (1 - 0.0875);
-          }
-          return 37700 + (netAnnual - basicNetCap) / (1 - 0.3375);
-        }
-      },
-      netherlands: {
-        name: "🇳🇱 Netherlands (Box 3 Wealth Tax)",
-        shortTag: "~2.16% Wealth Drag",
-        note: "Instead of taxing dividends directly, the Netherlands levies Box 3 wealth tax (~36% on an assumed ~6% investment return = ~2.16% annual drag on your total portfolio above €57k).",
-        isWealthTax: true,
-        calcPortfolio: (netAnnual, yieldDecimal) => {
-          const effectiveNetYield = Math.max(0.004, yieldDecimal - 0.0216);
-          return Math.max(0, (netAnnual - 57000 * 0.0216) / effectiveNetYield);
-        }
-      },
-      switzerland: {
-        name: "🇨🇭 Switzerland (Marginal Income)",
-        shortTag: "~25% Marginal",
-        note: "Switzerland has 0% capital gains tax for private investors, but taxes dividends as ordinary income at federal + cantonal marginal rates (typically ~20%–30%).",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.25)
-      },
-      denmark: {
-        name: "🇩🇰 Denmark (27% / 42% Share Tax)",
-        shortTag: "27% → 42%",
-        note: "Denmark taxes share income at 27% up to DKK 61,000 (~€8,180) and 42% on everything above that threshold.",
-        calcGross: (netAnnual) => {
-          const thresholdNet = 8180 * 0.73;
-          if (netAnnual <= thresholdNet) return netAnnual / 0.73;
-          return 8180 + (netAnnual - thresholdNet) / 0.58;
-        }
-      },
-      ireland: {
-        name: "🇮🇪 Ireland (Up to 52% Marginal)",
-        shortTag: "Up to 52% Tax",
-        note: "Ireland taxes dividends at your full marginal income tax rate (40%) + USC (up to 8%) + PRSI (4.1%) = up to 52%, making it one of the toughest countries for dividend income.",
-        calcGross: (netAnnual) => netAnnual / (1 - 0.52)
-      }
-    };
-
-    const rentInput = document.getElementById("rentInput");
-    const rentSlider = document.getElementById("rentSlider");
-    const countrySelect = document.getElementById("countrySelect");
-    const taxNoteBox = document.getElementById("taxNoteBox");
-    const yieldSlider = document.getElementById("yieldSlider");
-    const yieldDisplay = document.getElementById("yieldDisplay");
-    const etfCards = document.querySelectorAll(".etf-card");
+    const dailyInput = document.getElementById("dailyInput");
+    const dailySlider = document.getElementById("dailySlider");
+    const yearsSlider = document.getElementById("yearsSlider");
+    const returnSlider = document.getElementById("returnSlider");
+    const inflationSlider = document.getElementById("inflationSlider");
+    const presetBtns = document.querySelectorAll(".preset-btn");
     const currencyBtns = document.querySelectorAll(".currency-btn");
 
-    function formatMoney(num) {
-      return currencySymbol + Math.round(num).toLocaleString("en-US");
+    function formatMoney(val) {
+      return currencySymbol + Math.round(val).toLocaleString("en-US");
     }
 
-    function computeCountryMetrics(countryKey, netAnnual, yieldPercent) {
-      const rule = countryRules[countryKey];
-      const yieldDec = yieldPercent / 100;
+    function computeTimeline(dailyCost, maxYears, nominalReturnPct, inflationPct, isReal) {
+      const monthlyContribution = (dailyCost * 365) / 12;
+      const annualNominal = nominalReturnPct / 100;
+      const annualInf = inflationPct / 100;
 
-      if (rule.isWealthTax) {
-        const portfolio = rule.calcPortfolio(netAnnual, yieldDec);
-        const grossAnnual = portfolio * yieldDec;
-        const taxPaid = Math.max(0, grossAnnual - netAnnual);
-        const effRate = grossAnnual > 0 ? (taxPaid / grossAnnual) * 100 : 0;
-        return { portfolio, grossAnnual, taxPaid, effRate };
+      // Fisher equation for real return when adjusting for inflation
+      const effectiveAnnualRate = isReal
+        ? (1 + annualNominal) / (1 + annualInf) - 1
+        : annualNominal;
+
+      const monthlyRate = Math.pow(1 + effectiveAnnualRate, 1 / 12) - 1;
+      const points = [{ year: 0, spent: 0, portfolio: 0 }];
+
+      let portfolio = 0;
+      let spent = 0;
+
+      for (let y = 1; y <= maxYears; y++) {
+        for (let m = 1; m <= 12; m++) {
+          portfolio = (portfolio + monthlyContribution) * (1 + monthlyRate);
+          spent += monthlyContribution;
+        }
+        points.push({
+          year: y,
+          spent: spent,
+          portfolio: Math.max(0, portfolio)
+        });
+      }
+      return points;
+    }
+
+        function renderChart(points) {
+      const svg = document.getElementById("growthChart");
+      const W = 840;
+      const H = 290;
+      const padL = 72;
+      const padR = 22;
+      const padT = 20;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(100, ...points.map((p) => Math.max(p.portfolio, p.spent)));
+      const maxYear = points[points.length - 1].year;
+
+      const xScale = (yr) => padL + (yr / maxYear) * plotW;
+      const yScale = (val) => padT + plotH - (val / maxVal) * plotH;
+
+      let gridHtml = "";
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const val = (maxVal / ticks) * i;
+        const y = yScale(val);
+        const label = val >= 1000000
+          ? currencySymbol + (val / 1000000).toFixed(1) + "M"
+          : val >= 1000
+          ? currencySymbol + Math.round(val / 1000) + "k"
+          : formatMoney(val);
+
+        gridHtml += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748B">${label}</text>
+        `;
       }
 
-      const grossAnnual = rule.calcGross(netAnnual);
-      const portfolio = grossAnnual / yieldDec;
-      const taxPaid = Math.max(0, grossAnnual - netAnnual);
-      const effRate = grossAnnual > 0 ? (taxPaid / grossAnnual) * 100 : 0;
-      return { portfolio, grossAnnual, taxPaid, effRate };
+      const yearStep = maxYear <= 10 ? 1 : maxYear <= 25 ? 5 : 10;
+      for (let yr = 0; yr <= maxYear; yr += yearStep) {
+        const x = xScale(yr);
+        gridHtml += `
+          <text x="${x}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">Yr ${yr}</text>
+        `;
+      }
+
+      const portCoords = points.map((p) => `${xScale(p.year).toFixed(1)},${yScale(p.portfolio).toFixed(1)}`);
+      const spentCoords = points.map((p) => `${xScale(p.year).toFixed(1)},${yScale(p.spent).toFixed(1)}`);
+
+      const portArea = `M ${xScale(0)},${yScale(0)} L ${portCoords.join(" L ")} L ${xScale(maxYear)},${yScale(0)} Z`;
+      const spentArea = `M ${xScale(0)},${yScale(0)} L ${spentCoords.join(" L ")} L ${xScale(maxYear)},${yScale(0)} Z`;
+
+      const lastPt = points[points.length - 1];
+      const endX = xScale(lastPt.year);
+      const endPortY = yScale(lastPt.portfolio);
+      const endSpentY = yScale(lastPt.spent);
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#116B63" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#116B63" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="coralGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DC2626" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#DC2626" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        <path d="${portArea}" fill="url(#tealGrad)" />
+        <path d="${spentArea}" fill="url(#coralGrad)" />
+        <polyline fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="6,4" points="${spentCoords.join(" ")}" />
+        <polyline fill="none" stroke="#116B63" stroke-width="4" stroke-linecap="round" points="${portCoords.join(" ")}" />
+        <circle cx="${endX}" cy="${endSpentY}" r="5.5" fill="#DC2626" />
+        <circle cx="${endX}" cy="${endPortY}" r="6.5" fill="#116B63" stroke="#FFFFFF" stroke-width="2" />
+        <line id="hoverLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#1E2226" stroke-width="1.5" stroke-dasharray="3,3" visibility="hidden" />
+        <circle id="hoverPortDot" cx="0" cy="0" r="6" fill="#116B63" stroke="#FFFFFF" stroke-width="2" visibility="hidden" />
+        <circle id="hoverSpentDot" cx="0" cy="0" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" visibility="hidden" />
+      `;
+
+      svg.onmousemove = (e) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width) * W;
+        const clampedX = Math.max(padL, Math.min(W - padR, relX));
+        const yrIdx = Math.round(((clampedX - padL) / plotW) * maxYear);
+        const pt = points[yrIdx];
+        if (!pt) return;
+
+        const cx = xScale(pt.year);
+        const line = document.getElementById("hoverLine");
+        const pDot = document.getElementById("hoverPortDot");
+        const sDot = document.getElementById("hoverSpentDot");
+
+        line.setAttribute("x1", cx);
+        line.setAttribute("x2", cx);
+        line.setAttribute("visibility", "visible");
+
+        pDot.setAttribute("cx", cx);
+        pDot.setAttribute("cy", yScale(pt.portfolio));
+        pDot.setAttribute("visibility", "visible");
+
+        sDot.setAttribute("cx", cx);
+        sDot.setAttribute("cy", yScale(pt.spent));
+        sDot.setAttribute("visibility", "visible");
+
+        document.getElementById("hoverReadout").textContent =
+          `Year ${pt.year}: Portfolio ${formatMoney(pt.portfolio)} vs. Spent ${formatMoney(pt.spent)}`;
+      };
+
+      svg.onmouseleave = () => {
+        document.getElementById("hoverLine").setAttribute("visibility", "hidden");
+        document.getElementById("hoverPortDot").setAttribute("visibility", "hidden");
+        document.getElementById("hoverSpentDot").setAttribute("visibility", "hidden");
+        document.getElementById("hoverReadout").textContent = "Hover or tap the chart to inspect any year";
+      };
     }
 
     function updateCalculator() {
-      const monthlyRent = Math.max(50, parseFloat(rentInput.value) || 1200);
-      const netAnnual = monthlyRent * 12;
-      const yieldPercent = parseFloat(yieldSlider.value) || 3.4;
-      const selectedKey = countrySelect.value;
-      const selectedRule = countryRules[selectedKey];
+      const daily = Math.max(0.5, parseFloat(dailyInput.value) || 5);
+      const years = parseInt(yearsSlider.value, 10) || 25;
+      const ret = parseFloat(returnSlider.value) || 8.0;
+      const inf = parseFloat(inflationSlider.value) || 0;
+      const isReal = inflationMode === "real";
 
-      yieldDisplay.textContent = yieldPercent.toFixed(1) + "%";
-      taxNoteBox.textContent = selectedRule.note;
+      const monthly = (daily * 365) / 12;
+      const yearly = daily * 365;
 
-      const res = computeCountryMetrics(selectedKey, netAnnual, yieldPercent);
-      const zeroTaxRes = computeCountryMetrics("gross", netAnnual, yieldPercent);
-      const extraCapitalNeeded = Math.max(0, res.portfolio - zeroTaxRes.portfolio);
+      document.getElementById("dailyBadge").textContent = `${currencySymbol}${daily % 1 === 0 ? daily : daily.toFixed(1)}/day`;
+      document.getElementById("monthlyEquivalent").innerHTML =
+        `Equals <strong>${formatMoney(monthly)}/month</strong> or <strong>${formatMoney(yearly)}/year</strong>`;
+      document.getElementById("yearsBadge").textContent = `${years} ${years === 1 ? "Year" : "Years"}`;
+      document.getElementById("horizonNote").innerHTML =
+        `Consistency beats timing over <strong>${years} ${years === 1 ? "year" : "years"}</strong>`;
+      document.getElementById("returnBadge").textContent = `${ret.toFixed(1)}%/yr`;
+      document.getElementById("inflationDisplay").textContent = `${inf.toFixed(1)}%`;
 
-      const cleanCountryLabel = selectedRule.name.replace(/^[^\s]+\s/, "").split("—")[0].split("(")[0].trim();
-      document.getElementById("heroSubtitle").textContent =
-        `To Cover ${formatMoney(monthlyRent)}/mo Rent/Mortgage in ${cleanCountryLabel}, You Need:`;
-      document.getElementById("heroPortfolio").textContent = formatMoney(res.portfolio);
-      document.getElementById("grossNeededPill").textContent =
-        `Gross Dividends Needed: ${formatMoney(res.grossAnnual)}/yr`;
-      document.getElementById("taxDragPill").textContent =
-        `Annual Tax Drag: ${formatMoney(res.taxPaid)}/yr`;
-      document.getElementById("effTaxPill").textContent =
-        `Effective Tax Rate: ${res.effRate.toFixed(1)}%`;
+      document.getElementById("infSliderWrap").style.opacity = isReal ? "1" : "0.45";
+      inflationSlider.disabled = !isReal;
 
-      const penaltyEl = document.getElementById("taxPenaltyCallout");
-      if (extraCapitalNeeded < 50) {
-        penaltyEl.textContent =
-          `✅ 0% Tax Advantage: You avoid paying any extra portfolio penalty for taxes!`;
-      } else {
-        penaltyEl.textContent =
-          `⚠️ Local taxes add +${formatMoney(extraCapitalNeeded)} to the portfolio you need compared to a 0% tax account.`;
-      }
+      latestSeries = computeTimeline(daily, years, ret, inf, isReal);
+      const finalPt = latestSeries[latestSeries.length - 1];
+      const netGain = Math.max(0, finalPt.portfolio - finalPt.spent);
+      const growthShare = finalPt.portfolio > 0 ? Math.round((netGain / finalPt.portfolio) * 100) : 0;
 
-      const benchmarkKeys = ["uk_isa", "us_15", "germany", "spain", "france", "netherlands", "ireland"];
-      if (!benchmarkKeys.includes(selectedKey) && selectedKey !== "gross") {
-        benchmarkKeys.push(selectedKey);
-      }
+      document.getElementById("spentTag").textContent =
+        `💸 Money Spent & Gone Forever (${years} ${years === 1 ? "Yr" : "Yrs"})`;
+      document.getElementById("spentTotal").textContent = formatMoney(finalPt.spent);
 
-      const barData = benchmarkKeys.map((key) => {
-        const metrics = computeCountryMetrics(key, netAnnual, yieldPercent);
-        return {
-          key,
-          name: countryRules[key].name,
-          shortTag: countryRules[key].shortTag,
-          portfolio: metrics.portfolio
-        };
-      });
+      document.getElementById("investedTag").textContent =
+        `📈 Invested With Dividends Reinvested (${years} ${years === 1 ? "Yr" : "Yrs"})`;
+      document.getElementById("investedTotal").textContent = formatMoney(finalPt.portfolio);
+      document.getElementById("investedSub").textContent = isReal
+        ? `In today's purchasing power (adjusted for ${inf.toFixed(1)}% inflation)`
+        : `Raw future account balance (before inflation adjustment)`;
 
-      barData.sort((a, b) => a.portfolio - b.portfolio);
-      const maxPortfolio = Math.max(...barData.map((d) => d.portfolio));
+      document.getElementById("wealthGainBanner").textContent =
+        `🚀 Compounding Difference: You end up +${formatMoney(netGain)} richer—and ${growthShare}% of your portfolio comes from dividend & market growth!`;
 
-      const barsContainer = document.getElementById("comparisonBars");
-      barsContainer.innerHTML = "";
-
-      barData.forEach((item, idx) => {
-        const widthPct = Math.max(8, (item.portfolio / maxPortfolio) * 100);
-        const isSelected = item.key === selectedKey;
-        let barColorClass = "";
-        if (isSelected) barColorClass = "selected-bar";
-        else if (idx === 0) barColorClass = "best-bar";
-        else if (idx === barData.length - 1) barColorClass = "worst-bar";
-
-        const row = document.createElement("div");
-        row.className = "bar-item";
-        row.innerHTML = `
-          <div class="bar-header">
-            <div>
-              <span class="bar-country ${isSelected ? "selected-highlight" : ""}">
-                ${item.name} ${isSelected ? "★" : ""}
-              </span>
-              <span class="bar-tax-tag">(${item.shortTag})</span>
-            </div>
-            <div class="bar-amount">${formatMoney(item.portfolio)}</div>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill ${barColorClass}" style="width: ${widthPct.toFixed(1)}%"></div>
-          </div>
-        `;
-        barsContainer.appendChild(row);
-      });
+      renderChart(latestSeries);
     }
 
-    rentSlider.addEventListener("input", () => {
-      rentInput.value = rentSlider.value;
+    dailySlider.addEventListener("input", () => {
+      dailyInput.value = dailySlider.value;
       updateCalculator();
     });
 
-    rentInput.addEventListener("input", () => {
-      const val = Math.min(5000, Math.max(300, parseFloat(rentInput.value) || 300));
-      rentSlider.value = val;
+    dailyInput.addEventListener("input", () => {
+      const val = Math.min(50, Math.max(1, parseFloat(dailyInput.value) || 1));
+      dailySlider.value = val;
       updateCalculator();
     });
 
-    countrySelect.addEventListener("change", updateCalculator);
+    yearsSlider.addEventListener("input", updateCalculator);
 
-    etfCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        etfCards.forEach((c) => c.classList.remove("active"));
-        card.classList.add("active");
-        yieldSlider.value = card.dataset.yield;
+    returnSlider.addEventListener("input", () => {
+      presetBtns.forEach((b) => b.classList.remove("active"));
+      updateCalculator();
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        returnSlider.value = btn.dataset.ret;
         updateCalculator();
       });
     });
 
-    yieldSlider.addEventListener("input", () => {
-      etfCards.forEach((c) => c.classList.remove("active"));
+    document.getElementById("btnReal").addEventListener("click", () => {
+      inflationMode = "real";
+      document.getElementById("btnReal").classList.add("active");
+      document.getElementById("btnNominal").classList.remove("active");
       updateCalculator();
     });
+
+    document.getElementById("btnNominal").addEventListener("click", () => {
+      inflationMode = "nominal";
+      document.getElementById("btnNominal").classList.add("active");
+      document.getElementById("btnReal").classList.remove("active");
+      updateCalculator();
+    });
+
+    inflationSlider.addEventListener("input", updateCalculator);
 
     currencyBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -860,9 +869,9 @@
         btn.classList.add("active");
         currencySymbol = btn.dataset.symbol;
         document.getElementById("currencyPrefix").textContent = currencySymbol;
-        document.getElementById("minHint").textContent = currencySymbol + "300/mo";
-        document.getElementById("midHint").textContent = currencySymbol + "2,500/mo";
-        document.getElementById("maxHint").textContent = currencySymbol + "5,000/mo";
+        document.getElementById("dailyMinHint").textContent = currencySymbol + "1/day";
+        document.getElementById("dailyMidHint").textContent = currencySymbol + "25/day";
+        document.getElementById("dailyMaxHint").textContent = currencySymbol + "50/day";
         updateCalculator();
       });
     });
@@ -870,7 +879,3 @@
     updateCalculator();
   </script>
 </body>
-</html>
-
-
-
